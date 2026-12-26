@@ -101,3 +101,11 @@ To stop and remove containers, networks, and demo database volumes:
 ```bash
 docker compose down -v --rmi local
 ```
+
+## Contact
+
+Need a custom local-LLM NL-to-SQL microservice for Odoo, or want to discuss licensing **LockBox Analytics**?
+
+- **Email:** [gennadiy.konev@gmail.com](mailto:gennadiy.konev@gmail.com)
+- **LinkedIn:** [linkedin.com/in/gennadiy-konev](https://www.linkedin.com/in/gennadiy-konev/)
+- **Articles (Medium):** [medium.com/@gennadiy.konev](https://medium.com/@gennadiy.konev)
