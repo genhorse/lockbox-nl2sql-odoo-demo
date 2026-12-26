@@ -1,0 +1,21 @@
+{
+  "view_name": "v_lb_invoices",
+  "description": "PostgreSQL read-only view for Odoo customer invoices, vendor bills, and credit notes",
+  "columns": [
+    { "name": "invoice_id", "type": "INT", "note": "Primary key" },
+    { "name": "invoice_number", "type": "VARCHAR", "note": "e.g. 'INV/2026/00002', 'RINV/2026/00003'" },
+    { "name": "move_type", "type": "VARCHAR", "note": "'out_invoice', 'out_refund', 'in_invoice', 'in_refund'" },
+    { "name": "state", "type": "VARCHAR", "note": "'draft', 'posted', 'cancel'" },
+    { "name": "payment_state", "type": "VARCHAR", "note": "'not_paid', 'in_payment', 'paid', 'partial'" },
+    { "name": "invoice_date", "type": "DATE", "note": "Invoice date" },
+    { "name": "due_date", "type": "DATE", "note": "Payment due date" },
+    { "name": "partner_name", "type": "VARCHAR", "note": "Customer or vendor name" },
+    { "name": "partner_city", "type": "VARCHAR", "note": "City of the partner" },
+    { "name": "currency", "type": "VARCHAR", "note": "e.g. 'USD'" },
+    { "name": "amount_untaxed", "type": "NUMERIC", "note": "Subtotal without tax" },
+    { "name": "amount_tax", "type": "NUMERIC", "note": "Tax amount" },
+    { "name": "amount_total", "type": "NUMERIC", "note": "Total amount with tax" },
+    { "name": "amount_due", "type": "NUMERIC", "note": "Remaining unpaid amount" }
+  ],
+  "cte_sql": "SELECT am.id AS invoice_id, am.name AS invoice_number, am.move_type, am.state, am.payment_state, am.invoice_date, am.invoice_date_due AS due_date, rp.name AS partner_name, rp.city AS partner_city, rc.name AS currency, am.amount_untaxed, am.amount_tax, am.amount_total, am.amount_residual AS amount_due FROM account_move am LEFT JOIN res_partner rp ON am.partner_id = rp.id LEFT JOIN res_currency rc ON am.currency_id = rc.id WHERE am.move_type IN ('out_invoice', 'out_refund', 'in_invoice', 'in_refund')"
+}

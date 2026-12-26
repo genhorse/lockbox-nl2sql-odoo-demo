@@ -28,7 +28,12 @@ go.work.sum
 
 # env file
 .env
+models/
 
+*.gguf
+*.log
+
+.DS_Store
 # Editor/IDE
 # .idea/
 # .vscode/
