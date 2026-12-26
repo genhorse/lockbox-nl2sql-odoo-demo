@@ -16,6 +16,31 @@ The model never sees raw Odoo joins or writes directly to the database. It recei
 * **Read-only guardrails:** Rejects non-`SELECT` statements, multi-statement queries, and DDL/write keywords before executing inside `BEGIN READ ONLY`.
 * **Small footprint:** Single static Go binary (`CGO_ENABLED=0`) with embedded HTML templates (`go:embed`).
 
+## Model Choice & Download
+
+This demo uses **`gemma-4-E2B-it-Q4_K_M.gguf`** by default.
+
+### Why this model?
+* **Runs on modest hardware (CPU or small GPU):** It is compact enough to run locally inside `llama-server` without expensive server GPUs, which matches the target on-premise SMB deployment.
+* **Good enough for flat-schema SQL:** Because the Go service uses a **Zero-View CTE** (`v_lb_invoices`) instead of asking the LLM to write multi-table Odoo joins, a small instruction-tuned model (`E2B-it`) reliably produces accurate `SELECT`, `WHERE`, `GROUP BY`, and `ORDER BY` queries.
+* **Predictable with `--reasoning off`:** Running `llama-server` with `--reasoning off` prevents verbose chain-of-thought output and keeps responses strictly focused on SQL.
+* **Swappable:** Any GGUF model served by an OpenAI-compatible `llama-server` endpoint can be used instead by changing `LLM_MODEL_PATH` in `.env` (for example, larger models if you have a dedicated GPU and want faster or more complex analytical queries).
+
+### Where to download
+Download the `Q4_K_M` GGUF quantization of `gemma-4-E2B-it` from Hugging Face (for example, from the `unsloth` or `ggml-org` GGUF repositories) and place it in `./models/`:
+
+```bash
+mkdir -p models
+# Place gemma-4-E2B-it-Q4_K_M.gguf into ./models/
+# Or download directly via Hugging Face CLI:
+huggingface-cli download unsloth/gemma-4-E2B-it-GGUF gemma-4-E2B-it-Q4_K_M.gguf --local-dir ./models
+```
+
+Then verify that `.env` points to it:
+```env
+LLM_MODEL_PATH=./models/gemma-4-E2B-it-Q4_K_M.gguf
+```
+
 ## Quick Start
 
 ### 1. Configure `.env`
